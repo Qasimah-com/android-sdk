@@ -1,0 +1,20 @@
+[versions]
+agp = "8.11.1"
+kotlin = "2.2.20"
+androidxBrowser = "1.8.0"
+androidxAppcompat = "1.7.1"
+androidxCore = "1.16.0"
+junit = "4.13.2"
+json = "20180813"
+
+[libraries]
+androidx-browser = { module = "androidx.browser:browser", version.ref = "androidxBrowser" }
+androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "androidxAppcompat" }
+androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "androidxCore" }
+junit = { module = "junit:junit", version.ref = "junit" }
+json = { module = "org.json:json", version.ref = "json" }
+
+[plugins]
+android-library = { id = "com.android.library", version.ref = "agp" }
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }

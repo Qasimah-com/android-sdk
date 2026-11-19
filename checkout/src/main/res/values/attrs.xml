@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="QasimhaPromoView">
+        <attr name="qasimhaAmount" format="string" />
+        <attr name="qasimhaPublicKey" format="string" />
+        <attr name="qasimhaLang" format="enum">
+            <enum name="ar" value="0" />
+            <enum name="en" value="1" />
+        </attr>
+    </declare-styleable>
+</resources>
