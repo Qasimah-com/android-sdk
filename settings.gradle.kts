@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "qasimha-checkout-android"
-include(":checkout", ":example")
+rootProject.name = "qasimha-android-sdk"
+include(":sdk", ":example")

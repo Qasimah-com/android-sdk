@@ -2,7 +2,7 @@
 
 New to Qasimha? Start with [Getting started](../../docs/getting-started.md).
 
-`com.qasimha:checkout-android` presents a Qasimha hosted checkout from a merchant app and reports
+`com.qasimha.android:sdk` presents a Qasimha hosted checkout from a merchant app and reports
 the outcome. Your server creates the checkout session with a server SDK and hands the app a
 `paymentUrl`; the SDK opens it (Custom Tab by default, an embedded WebView on request), watches
 for the return to your app and gives you a typed result. It holds no secret key, makes no API
@@ -51,10 +51,10 @@ that Qasimha shared with you; the library is the `:checkout` module of the Gradl
    ```sh
    cd path/to/integrations-repository/mobile/android
    echo "sdk.dir=$HOME/Library/Android/sdk" > local.properties
-   ./gradlew :checkout:publishToMavenLocal
+   ./gradlew :sdk:publishToMavenLocal
    ```
 
-   This writes `com/qasimha/checkout-android/0.1.0/` (AAR, POM, Gradle module metadata and a
+   This writes `com/qasimha/android/sdk/0.1.0/` (AAR, POM, Gradle module metadata and a
    sources JAR).
 
 2. Add `mavenLocal()` to your app's `settings.gradle.kts`:
@@ -73,7 +73,7 @@ that Qasimha shared with you; the library is the `:checkout` module of the Gradl
 
    ```kotlin
    dependencies {
-       implementation("com.qasimha:checkout-android:0.1.0")
+       implementation("com.qasimha.android:sdk:0.1.0")
    }
    ```
 
@@ -86,12 +86,12 @@ Alternatively, let Gradle build the library from source with your app. In `setti
 ```kotlin
 includeBuild("../integrations-repository/mobile/android") {
     dependencySubstitution {
-        substitute(module("com.qasimha:checkout-android")).using(project(":checkout"))
+        substitute(module("com.qasimha.android:sdk")).using(project(":sdk"))
     }
 }
 ```
 
-Keep the same `implementation("com.qasimha:checkout-android:0.1.0")` line. The included project
+Keep the same `implementation("com.qasimha.android:sdk:0.1.0")` line. The included project
 needs its own `local.properties` (or `ANDROID_HOME`), and brings its own Android Gradle Plugin
 (8.11.1) and Kotlin (2.2.20) versions; if your app uses different versions and Gradle reports a
 plugin conflict, use Maven local instead.
@@ -100,7 +100,7 @@ plugin conflict, use Maven local instead.
 
 ```kotlin
 dependencies {
-    implementation("com.qasimha:checkout-android:0.1.0")
+    implementation("com.qasimha.android:sdk:0.1.0")
 }
 ```
 
@@ -317,7 +317,7 @@ let the library's receiver handle them by adding an intent-filter to it in your 
 manifest merger merges by activity name):
 
 ```xml
-<activity android:name="com.qasimha.checkout.QasimhaReturnActivity">
+<activity android:name="com.qasimha.android.sdk.QasimhaReturnActivity">
     <intent-filter android:autoVerify="true">
         <action android:name="android.intent.action.VIEW" />
         <category android:name="android.intent.category.DEFAULT" />
@@ -377,7 +377,7 @@ pending checkout: the App Link arrives at your activity as a normal deep link wi
 ## On-site messaging: `QasimhaPromoView`
 
 ```xml
-<com.qasimha.checkout.QasimhaPromoView
+<com.qasimha.android.sdk.QasimhaPromoView
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     app:qasimhaAmount="1200"
@@ -423,7 +423,7 @@ the sandbox and production keys in the build configuration.
 
 ## ProGuard / R8
 
-The AAR ships `consumer-rules.pro`, which keeps the public API (`com.qasimha.checkout.*` and the
+The AAR ships `consumer-rules.pro`, which keeps the public API (`com.qasimha.android.sdk.*` and the
 `CheckoutResult` subclasses) and lets R8 shrink and obfuscate the internals with the rest of your
 app. Nothing in the SDK uses reflection. No mapping file or crash report ever leaves your app
 through the SDK.
@@ -454,9 +454,9 @@ a publishable key you type in. Its return URLs use the custom scheme `qasimhaexa
 ## Development
 
 ```
-./gradlew :checkout:assembleRelease :checkout:testReleaseUnitTest :example:assembleDebug
-./gradlew :checkout:lintRelease
-./gradlew :checkout:publishToMavenLocal
+./gradlew :sdk:assembleRelease :sdk:testReleaseUnitTest :example:assembleDebug
+./gradlew :sdk:lintRelease
+./gradlew :sdk:publishToMavenLocal
 ```
 
 `local.properties` with `sdk.dir=` is required and git-ignored. Unit tests are plain JVM tests
