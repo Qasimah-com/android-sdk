@@ -1,9 +1,10 @@
+import com.vanniktech.maven.publish.AndroidSingleVariantLibrary
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
-    `maven-publish`
+    id("com.vanniktech.maven.publish") version "0.35.0"
 }
 
 group = "com.qasimha.android"
@@ -38,12 +39,6 @@ android {
         warningsAsErrors = false
         checkReleaseBuilds = true
     }
-
-    publishing {
-        singleVariant("release") {
-            withSourcesJar()
-        }
-    }
 }
 
 kotlin {
@@ -62,29 +57,42 @@ dependencies {
     testImplementation(libs.json)
 }
 
-publishing {
-    publications {
-        register<MavenPublication>("release") {
-            groupId = "com.qasimha.android"
-            artifactId = "sdk"
-            version = project.version.toString()
-            afterEvaluate {
-                from(components["release"])
+mavenPublishing {
+    coordinates("com.qasimha.android", "sdk", version.toString())
+
+    configure(
+        AndroidSingleVariantLibrary(
+            variant = "release",
+            sourcesJar = true,
+            publishJavadocJar = true,
+        )
+    )
+
+    publishToMavenCentral()
+    signAllPublications()
+
+    pom {
+        name.set("Qasimha SDK for Android")
+        description.set("Presents a Qasimha hosted checkout from a merchant app and reports the outcome.")
+        url.set("https://github.com/Qasimah-com/android-sdk")
+        licenses {
+            license {
+                name.set("MIT License")
+                url.set("https://opensource.org/licenses/MIT")
             }
-            pom {
-                name.set("Qasimha Checkout for Android")
-                description.set("Presents a Qasimha hosted checkout from a merchant app and reports the outcome.")
-                url.set("https://github.com/qasimha/android/sdk")
-                licenses {
-                    license {
-                        name.set("MIT License")
-                        url.set("https://opensource.org/licenses/MIT")
-                    }
-                }
-                scm {
-                    url.set("https://github.com/qasimha/android/sdk")
-                }
+        }
+        developers {
+            developer {
+                name.set("Qasimha Integration Support")
+                email.set("customercare@qasimha.com")
+                organization.set("Qasimha")
+                organizationUrl.set("https://github.com/Qasimah-com")
             }
+        }
+        scm {
+            url.set("https://github.com/Qasimah-com/android-sdk")
+            connection.set("scm:git:https://github.com/Qasimah-com/android-sdk.git")
+            developerConnection.set("scm:git:ssh://git@github.com/Qasimah-com/android-sdk.git")
         }
     }
 }

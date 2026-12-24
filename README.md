@@ -1,4 +1,4 @@
-# Qasimha Checkout for Android
+# Qasimha SDK for Android
 
 New to Qasimha? Start with [Getting started](../../docs/getting-started.md).
 
