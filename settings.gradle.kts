@@ -15,4 +15,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "qasimha-android-sdk"
-include(":sdk", ":example")
+include(":sdk")
